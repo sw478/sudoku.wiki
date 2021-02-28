@@ -2,8 +2,9 @@
 ## second sudoku matrix setup
 
 Instead of each matrix row describing a single placement of a value and its position, each row will
-describe the placement of the values (ex. where all the ones are). No two can overlap, which makes
-each layout required to be disjoint to each other, making this a valid modification of the first matrix setup
+describe the placement of a single value (ex. where all the ones are). No two layouts can overlap in a valid
+solved sudoku board, which makes each layout required to be disjoint to each other, making this a
+modification of the first matrix setup
 
     irow: value*layoutNumber (xy*numLayout)
     icol: value associated with layout (xy) and number of cells in a sudoku board (x*y)^2
