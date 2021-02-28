@@ -1,0 +1,71 @@
+
+## second sudoku matrix setup
+
+Instead of each matrix row describing a single placement of a value and its position, each row will
+describe the placement of the values (ex. where all the ones are). No two can overlap, which makes
+each layout required to be disjoint to each other, making this a valid modification of the first matrix setup
+
+    irow: value*layoutNumber (xy*numLayout)
+    icol: value associated with layout (xy) and number of cells in a sudoku board (x*y)^2
+    
+There are only a finite number of possible layouts. For example, this is one of the 3x3 sudoku board layouts:
+
+    .   X   .   |   .   .   .   |   .   .   .
+    .   .   .   |   X   .   .   |   .   .   .
+    .   .   .   |   .   .   .   |   .   X   .
+    _   _   _       _   _   _       _   _   _
+    .   .   .   |   .   X   .   |   .   .   .
+    .   .   .   |   .   .   .   |   .   .   X
+    X   .   .   |   .   .   .   |   .   .   .
+    _   _   _       _   _   _       _   _   _
+    .   .   X   |   .   .   .   |   .   .   .
+    .   .   .   |   .   .   .   |   X   .   .
+    .   .   .   |   .   .   X   |   .   .   .
+    
+Calculating the possible layouts beforehand allows you to not worry about row/col/box constraints during the matrix solve,
+resulting in a tradeoff of less matrix columns and less time to find solutions, in exchange for a much higher number of matrix rows.
+
+For example, in a 3x3 board, in each sudoku box, n*m here describes the number of possibilities for where you can place an additional
+number of the same value as the rest
+
+    3*3 3*2 3*1
+    2*3 2*2 2*1
+    1*3 1*2 1*1
+    
+    num_layouts = (3!^3)*(3!^3)
+
+generalized to:
+
+    num_layouts = (x!^y)*(y!^x)
+
+While it's definitely a large number of layouts, the layouts only need to be calculated once, and you can reuse the set
+of layouts for any other sudoku with the same dimensions.
+
+## enumeration of layouts
+
+Looking at the example layout, how would it be possible to represent the layout?
+We can label each box row and box column with a set of numbers showing the order in which the X's appear.
+
+First, looking from the top down the columns, moving from left to right, we find which box row contains the Xs in order.
+
+In this box column, moving from left to right, the first X is in box row #1, second in br #0, third in br #2. So for this box column,
+we get a list = [1, 0, 2] of the box rows.
+
+    .   X   . <-- second
+    .   .   .                    box row #0
+    .   .   .
+    _   _   _
+    .   .   .
+    .   .   .                    box row #1
+    X   .   . <-- first
+    _   _   _
+    .   .   X <-- third
+    .   .   .                    box row #2
+    .   .   .
+
+In this example, the list tells us which column inside each box the X will be in. Repeating this process on the other box rows and box
+columns allows us to reproduce and encode the layout using only those lists. Therefore, the number of lists needed to encode one layout
+is y number of permutation lists length x and x number of permutation lists length y.
+
+To enumerate all possible layouts, you would then just find all possible combinations of the two permutation lists, in which the
+count comes out to be x!^y and y!^x.
