@@ -1,0 +1,15 @@
+If you want to use this program to run on your own exact cover problem, here's a list of things to change:
+
+## initMatrixFile()
+
+You can do whatever you need to do to write the matrix coordinates to a file (matrixFile) and refactor
+the matrixFile variable in setup.c. In this repo, you can run initMatrixFileSudoku in either C (setup.c)
+or in Python (matrixFileCreation.py). You will also need to set rmax and cmax in the dance struct to the
+dimensions of the matrix.
+
+## saveSolution()
+
+The list of rows of your solution are stored in d->sols, a list of solTrie leaves. Traversing up a solTrie
+leaf till you hit the parent will give you a list of solTries that point to the solution row headers. You
+can choose to represent your matrix however you like, but of course you need to be able to encode and decode
+the row header numbers of your solutions, so these two functions will go hand in hand.
