@@ -2,8 +2,8 @@ If you want to use this program to run on your own exact cover problem, here's a
 
 ## initMatrixFile()
 
-You can do whatever you need to do to write the matrix coordinates to a file (matrixFile) and refactor
-the matrixFile variable in setup.c. In this repo, you can run initMatrixFileSudoku in either C (setup.c)
+You can do whatever you need to do to write the matrix coordinates to a file (matrixFile) and have d->init
+point to that file. In this repo, you can run initMatrixFileSudoku in either C (setup.c)
 or in Python (matrixFileCreation.py). You will also need to set rmax and cmax in the dance struct to the
 dimensions of the matrix.
 
