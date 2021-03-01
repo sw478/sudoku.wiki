@@ -13,3 +13,11 @@ The list of rows of your solution are stored in d->sols, a list of solTrie leave
 leaf till you hit the parent will give you a list of solTries that point to the solution row headers. You
 can choose to represent your matrix however you like, but of course you need to be able to encode and decode
 the row header numbers of your solutions, so these two functions will go hand in hand.
+
+## hide.c
+
+For sudokus, each given/prefilled cell is a clue, and covering the appropriate rows will constrain the program
+to find a single solution. You might have something like this in your custom problem, and creating your own hide.c
+function equivalents will allow you to do the same thing. Or if you're trying to do something like generating all
+possible solved sudoku boards, you wouldn't necessarily have clues, and won't necessarily have rows to hide. So
+you can just comment these functions out in that case.
