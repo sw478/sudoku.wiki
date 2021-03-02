@@ -1,4 +1,5 @@
-If you want to use this program to run on your own exact cover problem, here's a list of things to change:
+If you want to use this program to run on your own exact cover problem, here's a list of things to change.
+In main.c, there are different run_ functions you can view to get a better idea of what you need to swap out.
 
 ## initMatrixFile()
 
