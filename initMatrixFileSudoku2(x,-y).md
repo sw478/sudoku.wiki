@@ -42,6 +42,9 @@ generalized to:
 While it's definitely a large number of layouts, the layouts only need to be calculated once, and you can reuse the set
 of layouts for any other sudoku with the same dimensions.
 
+Disclaimer: this setup only works faster on (x, y) < (3, 3) compared to the original setup if you compare the number of AlgorithmX() calls.
+Right now, anything greater than that will require a massive matrixFile and matrix rows.
+
 ## enumeration of layouts
 
 Looking at the example layout, how would it be possible to represent the layout?
