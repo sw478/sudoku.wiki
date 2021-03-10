@@ -1,5 +1,5 @@
-If you want to use this program to run on your own exact cover problem, here's a list of things to change.
-In main.c, there are different run_ functions you can view to get a better idea of what you need to swap out.
+If you want to use this program to run your own exact cover problem, here's a list of most things to change.
+In main.c, there are different run() functions you can view to get a better idea of what you need to swap out.
 
 ## initMatrixFile()
 
@@ -22,3 +22,7 @@ to find a single solution. You might have something like this in your custom pro
 function equivalents will allow you to do the same thing. Or if you're trying to do something like generating all
 possible solved sudoku boards, you wouldn't necessarily have clues, and won't necessarily have rows to hide. So
 you can just comment these functions out in that case.
+
+## secondary columns
+
+For problems like n-queens that require secondary columns, you can declare them as shown in the nqueens function.
