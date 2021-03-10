@@ -1,3 +1,5 @@
+Uses dancing links and Algorithm X as well. This program is an experiment on another way to approach sudokus while
+still using dancing links and algX.
 
 ## second sudoku matrix setup
 
@@ -42,18 +44,17 @@ generalized to:
 While it's definitely a large number of layouts, the layouts only need to be calculated once, and you can reuse the set
 of layouts for any other sudoku with the same dimensions.
 
-Disclaimer: this setup only works faster on (x, y) < (3, 3) compared to the original setup if you compare the number of AlgorithmX() calls.
-Right now, anything greater than that will require a massive matrixFile and matrix rows.
+Note that this setup only works faster on (x, y) < (3, 3) compared to the original setup if you compare the number of AlgorithmX() calls.
+Right now, anything greater than that will require a massive matrixFile and matrix rows, so this experiment isn't meant for large boards.
 
 ## enumeration of layouts
 
-Looking at the example layout, how would it be possible to represent the layout?
-We can label each box row and box column with a set of numbers showing the order in which the X's appear.
+To enumerate layouts, we can label each box row and box column with a set of numbers showing the order in which the X's appear.
 
 First, looking from the top down the columns, moving from left to right, we find which box row contains the Xs in order.
 
-In this box column, moving from left to right, the first X is in box row #1, second in br #0, third in br #2. So for this box column,
-we get a list = [1, 0, 2] of the box rows.
+In this box column, moving from left to right, the first X is in box row #1, second in box row #0, third in box row #2. So for
+this box column, we get a list = [1, 0, 2] of the box rows.
 
     .   X   . <-- second
     .   .   .                    box row #0
