@@ -27,7 +27,7 @@ For sudokus, we can model them by seeing that for a board with:
     gridSize = xy*xy
     
 There are 4 types of "constraints": numbers 1 through xy must be in a row, column, and box, and no more than one number can be in a
-single cell. These constraints are what define the matrix's columns (4*gridSize), and its rows represent the possible placement
-of a number and the value of the number itself (xy*gridSize).
+single cell. These constraints are what define the matrix's columns (4\*gridSize), and its rows represent the possible placement
+of a number and the value of the number itself (xy\*gridSize).
 
 Solving the matrix in this way allows us to easily and quickly find a solution for a sudoku puzzle.
